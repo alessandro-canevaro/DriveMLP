@@ -1,0 +1,5 @@
+_target_: drivemlp.eval.controller.OneStageController
+_convert_: 'all'
+
+defaults:
+  - motion_model: kinematic_bicycle_model

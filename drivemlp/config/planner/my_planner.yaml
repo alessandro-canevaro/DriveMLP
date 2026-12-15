@@ -1,0 +1,14 @@
+my_planner:
+  _target_: drivemlp.eval.planner.DriveMLPPlanner
+  _convert_: "all"
+
+  config:
+    _target_: drivemlp.eval.config.Config
+    _convert_: "all"
+
+    args_file: ???
+
+    guidance_fn: null
+  ckpt_path: ???
+
+  device: cuda

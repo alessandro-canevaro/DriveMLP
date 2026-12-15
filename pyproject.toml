@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drivemlp"
+version = "1.0.0"
+description = "DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving"
+authors = [{name = "Alessandro Canevaro"}]
+license = {text = "Civil-M"}
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+    "gymnasium>=1.0",
+    "ray[rllib,tune]>=2.47",
+    "shapely",
+    "numba",
+    "lz4",
+    "wandb",
+    "zstandard",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+eval = [
+    "nuplan-devkit",
+    "hydra-core==1.1.0",
+    "pytorch-lightning==2.0.1",
+    "mmengine",
+    "pandas",
+    "bokeh==2.4.3",
+    "pyarrow",
+    "aioboto3",
+    "retry",
+    "aiofiles",
+    "nest_asyncio",
+    "geopandas",
+    "cachetools",
+    "rtree",
+    "psutil",
+    "pyquaternion",
+    "ujson",
+    "pyogrio",
+    "pytest",
+    "rasterio",
+    "Fiona",
+    "scipy",
+    "opencv-python",
+    "matplotlib",
+    "requests",
+    "joblib",
+    "typer",
+    "shapely",
+    "tensorboard",
+    "pyinstrument",
+    "numpy<2.0",
+]
+dev = [
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+include = ["drivemlp*"]
