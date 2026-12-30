@@ -1,6 +1,8 @@
 # DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving
 
-Official code for **[DriveMLP](https://arxiv.org/abs/2610.29676)**
+Official code for **DriveMLP**
+
+[Project page](https://alessandro-canevaro.github.io/DriveMLP/) · [Paper](https://arxiv.org/abs/2610.29676)
 
 ### Abstract
 
@@ -51,10 +53,9 @@ conda activate drivemlp
 # Install DriveMLP
 pip install -e .
 
-# For evaluation: install nuplan-devkit
-pip install -e ".[eval]"
+# For evaluation: install the extras and a local copy of nuplan-devkit
 git clone https://github.com/motional/nuplan-devkit.git
-pip install -e ./nuplan-devkit/
+pip install -e ".[eval]" -e ./nuplan-devkit
 ```
 
 
@@ -96,7 +97,7 @@ Evaluation requires the original nuPlan dataset (not the CaRL cache).
 
 ```bash
 # Full training (paper config: 4x L4 GPUs, ~30h, ~112 GPU-hours)
-./scripts/train.sh \
+bash ./scripts/train.sh \
     --prefix ./data/scenarios_lz4/ \
     --n-scenarios 269073 \
     --map-pack-folder ./data/map_packs/ \
@@ -105,7 +106,7 @@ Evaluation requires the original nuPlan dataset (not the CaRL cache).
     --total-steps 100000000
 
 # Quick debug run (single GPU, ~30s)
-./scripts/train.sh \
+bash ./scripts/train.sh \
     --prefix ./data/scenarios_lz4/ \
     --n-scenarios 84 \
     --map-pack-folder ./data/map_packs/ \
@@ -117,14 +118,16 @@ See `drivemlp/training/train.py` for the full config.
 
 ## Evaluation
 
+Run from the repository root after the [evaluation installation](#installation). Set `NUPLAN_DATA_ROOT` to the directory containing `nuplan-v1.1/` and adjust the maps path if your maps are stored separately.
+
 ```bash
-export NUPLAN_DEVKIT_ROOT=/path/to/nuplan-devkit
-export NUPLAN_DATA_ROOT=/path/to/nuplan    # contains nuplan-v1.1/
-export NUPLAN_MAPS_ROOT=/path/to/nuplan-v1.1/maps
-export NUPLAN_EXP_ROOT=./eval_output
+export NUPLAN_DEVKIT_ROOT="$PWD/nuplan-devkit"
+export NUPLAN_DATA_ROOT="/path/to/nuplan"  # contains nuplan-v1.1/
+export NUPLAN_MAPS_ROOT="$NUPLAN_DATA_ROOT/nuplan-v1.1/maps"
+export NUPLAN_EXP_ROOT="$PWD/eval_output"
 
 # Val14 Reactive (main benchmark)
-./scripts/eval.sh ./checkpoints/DriveMLP val14 closed_loop_reactive_agents
+bash ./scripts/eval.sh ./checkpoints/DriveMLP val14 closed_loop_reactive_agents
 ```
 
 ## Pre-trained Model
