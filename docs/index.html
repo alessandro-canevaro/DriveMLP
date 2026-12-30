@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving</title>
+  <meta name="description" content="DriveMLP is a lightweight MLP planner trained with Expert-Guided RL (EGRL). It reaches 86.51 on nuPlan Val14-Reactive with more than 15x faster inference than the previous best imitation-learning planner. CoRL 2026.">
+  <link rel="canonical" href="https://alessandro-canevaro.github.io/DriveMLP/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#12344d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DriveMLP">
+  <meta property="og:title" content="DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving">
+  <meta property="og:description" content="A 2.3M-parameter MLP planner trained with Expert-Guided RL: 86.51 on nuPlan Val14-Reactive, more than 15x faster than the previous best imitation planner. CoRL 2026.">
+  <meta property="og:url" content="https://alessandro-canevaro.github.io/DriveMLP/">
+  <meta property="og:image" content="https://alessandro-canevaro.github.io/DriveMLP/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving">
+  <meta name="twitter:description" content="A 2.3M-parameter MLP planner trained with Expert-Guided RL: 86.51 on nuPlan Val14-Reactive, more than 15x faster than the previous best imitation planner.">
+  <meta name="twitter:image" content="https://alessandro-canevaro.github.io/DriveMLP/assets/og-image.png">
+
+  <meta name="citation_title" content="DriveMLP: When Training Strategy Outperforms Model Complexity in Autonomous Driving">
+  <meta name="citation_author" content="Canevaro, Alessandro">
+  <meta name="citation_author" content="Schmidt, Julian">
+  <meta name="citation_author" content="Yu, Hang">
+  <meta name="citation_author" content="Jin, Ye">
+  <meta name="citation_author" content="Marvi, Sajad">
+  <meta name="citation_author" content="Martius, Georg">
+  <meta name="citation_author" content="Jordan, Julian">
+  <meta name="citation_publication_date" content="2026/10/21">
+  <meta name="citation_conference_title" content="Conference on Robot Learning (CoRL)">
+  <meta name="citation_arxiv_id" content="2610.29676">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.29676">
+
+  <link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/main.js?v=8" defer></script>
+  <script src="js/scenes.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <nav class="topnav" aria-label="Page sections">
+    <div class="container topnav-inner">
+      <a class="brand" href="#top">DriveMLP</a>
+      <ul class="navlinks">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#analysis">Analysis</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#bibtex">BibTeX</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container">
+      <p class="venue">CoRL 2026</p>
+      <h1>
+        <span class="name">DriveMLP</span>
+        <span class="subtitle">When Training Strategy Outperforms Model Complexity in Autonomous Driving</span>
+      </h1>
+
+      <ul class="authors">
+        <li>Alessandro Canevaro<sup>1,2</sup></li>
+        <li>Julian Schmidt<sup>1</sup></li>
+        <li>Hang Yu<sup>1,3</sup></li>
+        <li>Ye Jin<sup>1,4</sup></li>
+        <li>Sajad Marvi<sup>1,5</sup></li>
+        <li>Georg Martius<sup>2</sup></li>
+        <li>Julian Jordan<sup>1</sup></li>
+      </ul>
+      <ul class="affiliations">
+        <li><sup>1</sup>Mercedes-Benz AG, Research &amp; Development, Sindelfingen, Germany</li>
+        <li><sup>2</sup>University of T&uuml;bingen, T&uuml;bingen, Germany</li>
+        <li><sup>3</sup>Karlsruhe Institute of Technology, ITIV, Karlsruhe, Germany</li>
+        <li><sup>4</sup>Technical University of Munich, Munich, Germany</li>
+        <li><sup>5</sup>University of Freiburg, Freiburg, Germany</li>
+      </ul>
+
+      <div class="buttons">
+        <a class="btn primary" href="https://arxiv.org/abs/2610.29676">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5M9 13h8M9 17h8M9 9h3"/></svg>Paper
+        </a>
+        <a class="btn" href="https://github.com/alessandro-canevaro/DriveMLP">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code
+        </a>
+        <a class="btn" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14v12H3zM17 10l4-2v8l-4-2"/></svg>Video
+        </a>
+        <a class="btn" href="https://github.com/alessandro-canevaro/DriveMLP/tree/main/checkpoints/DriveMLP">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Checkpoint
+        </a>
+        <a class="btn" href="https://openreview.net/forum?id=9ccdcInkM9">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>OpenReview
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="teaser-section" aria-label="Key results">
+      <div class="container">
+        <div class="stats" id="stats">
+          <div class="stat">
+            <div class="stat-value"><span data-count>86.51</span></div>
+            <div class="stat-label">nuPlan Val14-Reactive score<br><small>+3.2 over Flow Planner</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count>2.76</span><small> ms</small></div>
+            <div class="stat-label">inference latency<br><small>NVIDIA P6000</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count>2.33</span><small>M</small></div>
+            <div class="stat-label">parameters<br><small>a lightweight MLP policy</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">&gt;<span data-count>15</span>&times;</div>
+            <div class="stat-label">faster inference<br><small>than Flow Planner</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rollouts" class="section rollouts-section" aria-labelledby="rollouts-title">
+      <div class="container">
+        <p class="eyebrow">Closed-loop rollouts</p>
+        <h2 id="rollouts-title">DriveMLP behind the wheel</h2>
+        <figure class="figure video-figure reveal">
+          <div class="scenes" id="scenes" data-src="assets/rollouts/" data-mode="rollouts">
+            <video class="scenes-fallback" data-loop controls muted loop playsinline preload="none"
+                   poster="assets/video/scenarios_poster.jpg"
+                   aria-label="Six closed-loop nuPlan scenarios driven by DriveMLP, shown as bird's-eye-view replays">
+              <source src="assets/video/scenarios.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Closed-loop bird's-eye-view rollouts of DriveMLP in nuPlan's reactive Val14 simulation, where other road users react to the ego vehicle. The logged human trajectory is shown for reference.<span class="scene-only"> Pick a scenario, drag the slider to scrub, or click the scene to pause.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="container">
+        <p class="eyebrow">Overview</p>
+        <h2>Do we really need ever more complex planners?</h2>
+        <p class="lead">
+          Closed-loop driving policies are usually trained by imitation learning, which scales to large logs but
+          suffers from distribution shift and causal confusion, or by reinforcement learning, which needs handcrafted
+          rule-based rewards or massive simulation. We ask how far a <strong>simple</strong> policy can get when it is trained in
+          closed loop with a reward derived directly from logged expert driving.
+        </p>
+
+        <div class="cards three">
+          <article class="card">
+            <h3>Imitation learning</h3>
+            <p>Scales to large driving logs, but is trained open-loop and deployed closed-loop. Small errors compound and push the policy into states it has never seen.</p>
+          </article>
+          <article class="card">
+            <h3>Reinforcement learning</h3>
+            <p>Trains in closed loop, but strong results rely on engineered rule-based rewards or extremely large-scale simulation.</p>
+          </article>
+          <article class="card accent">
+            <h3>Expert-Guided RL (EGRL)</h3>
+            <p>Uses RL purely as an optimizer. The reward is the distance to the logged expert trajectory in a non-reactive log-replay simulator.</p>
+          </article>
+        </div>
+
+        <figure class="figure wide reveal bubble-figure">
+          <div class="bubble-chart" id="bubble-chart">
+            <img src="assets/figures/bubble_plot.png" width="1400" height="843" loading="lazy"
+                 alt="Bubble chart of nuPlan Val14-Reactive score versus inference frequency in Hz on a log axis. DriveMLP is in the top right with a score of about 86.5 at about 360 Hz. Flow Planner, Diffusion Planner, PLUTO and PlanTF are lower and slower, with larger circles for larger models.">
+          </div>
+          <figcaption>
+            <strong>Performance versus speed.</strong> nuPlan Val14-Reactive score against inference frequency; circle area is the
+            parameter count. DriveMLP achieves a higher score at a much higher frequency than the compared planners.
+            <span class="js-only">Hover over or tap a circle for exact numbers.</span>
+          </figcaption>
+        </figure>
+        <details class="data-details">
+          <summary>Show the data</summary>
+          <div class="table-wrap" id="bubble-data">
+            <p>See the <a href="#speed-table">inference speed and size table</a>. Frequency (Hz) is 1000 divided by latency (ms).</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="method" class="section alt">
+      <div class="container">
+        <p class="eyebrow">Method</p>
+        <h2>Expert-Guided RL in a non-reactive simulator</h2>
+
+        <div class="split">
+          <figure class="figure reveal">
+            <div class="egrl" id="egrl-diagram">
+              <img src="assets/figures/egrl_scheme.png" width="1257" height="868" loading="lazy"
+                   alt="Training loop diagram. A human expert driving dataset feeds a non-reactive simulator. The simulator and an MLP policy exchange observations and actions. The simulator's rolled-out trajectory is compared with the ground-truth trajectory to produce a distance-based reward for the policy.">
+            </div>
+            <figcaption>The EGRL loop: roll out the policy, compare with the logged expert, and use the distance as the reward.</figcaption>
+          </figure>
+          <div class="prose">
+            <ol class="steps">
+              <li data-hl="data sim policy e-ds e-sp e-ps"><strong>Replay the log.</strong> Surrounding agents follow their recorded trajectories regardless of what the ego does. The ego is driven by the policy through a dynamic model, using low-level steering and acceleration commands.</li>
+              <li data-hl="data sim ruler e-sr e-dr"><strong>Compare with the expert.</strong> At every step, the ego's position and speed are compared with the logged expert's. This gives dense supervision on states the policy itself visits.</li>
+              <li data-hl="ruler policy e-rp"><strong>Optimize with standard RL.</strong> PPO (and SAC on Highway-Env) optimizes the policy. No auxiliary losses, curriculum learning or multi-source data are used.</li>
+              <li data-hl="sim ruler"><strong>Terminate when imitation stops being meaningful.</strong> Leaving the drivable area, colliding, or deviating strongly from the expert ends the episode with a fixed penalty.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure wide reveal">
+          <div class="nrsim" id="nrsim">
+            <img src="assets/figures/NR_sim_wl.png" width="1800" height="408" loading="lazy"
+                 alt="Four consecutive simulation states S0 to S3 on a three-lane road. A teal logged expert vehicle and a dark blue ego rollout vehicle diverge over time while gray neighbor vehicles follow recorded trajectories. Orange arrows mark the distance between expert and ego at each step.">
+          </div>
+          <figcaption>
+            <strong>Non-reactive simulation.</strong> Teal: logged expert ego trajectory. Gray: other agents replaying recorded data.
+            Dark blue: ego rollout of the learned policy. Orange arrows: position distance between expert and ego, used in the reward.
+          </figcaption>
+        </figure>
+
+        <div class="card reward reveal">
+          <h3>Trajectory-distance reward</h3>
+          <div class="eq" role="math" aria-label="r t equals alpha 3 times exp of minus alpha 1 times the distance between the ego and expert positions divided by kappa t expert plus epsilon, plus 1 minus alpha 3 times exp of minus alpha 2 times the difference between the ego and expert velocities">
+            <span class="eq-lhs"><i>r</i><sub>t</sub>&nbsp;=</span>
+            <span class="eq-term" data-t="pos">
+              <span class="eq-body"><i>&alpha;</i><sub>3</sub>&thinsp;exp<span class="eq-p">(</span>&minus;<i>&alpha;</i><sub>1</sub><span class="eq-frac"><span>&#8214;<i>p</i><span class="ss"><sup>ego</sup><sub>t</sub></span>&thinsp;&minus;&thinsp;<i>p</i><span class="ss"><sup>expert</sup><sub>t</sub></span>&#8214;</span><span><i>&kappa;</i><span class="ss"><sup>expert</sup><sub>t</sub></span>&thinsp;+&thinsp;<i>&epsilon;</i></span></span><span class="eq-p">)</span></span>
+              <span class="eq-brace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+              <span class="eq-label">position</span>
+            </span>
+            <span class="eq-op">+</span>
+            <span class="eq-term" data-t="vel">
+              <span class="eq-body">(1&thinsp;&minus;&thinsp;<i>&alpha;</i><sub>3</sub>)&thinsp;exp(&minus;<i>&alpha;</i><sub>2</sub>&thinsp;&#8214;<i>v</i><span class="ss"><sup>ego</sup><sub>t</sub></span>&thinsp;&minus;&thinsp;<i>v</i><span class="ss"><sup>expert</sup><sub>t</sub></span>&#8214;)</span>
+              <span class="eq-brace" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+              <span class="eq-label">velocity</span>
+            </span>
+          </div>
+          <p class="eq-where small">The reward is high when the ego matches the expert's position and speed. The paper divides position error by the expert's displacement per step plus <i>&epsilon;</i>, so tolerance grows with speed. The released simulator instead uses a minimum displacement of 1&nbsp;m to avoid division by zero.</p>
+        </div>
+
+        <figure class="figure wide arch-fig reveal" aria-labelledby="archnet-title">
+          <div class="an" id="archnet">
+            <div class="an-top">
+              <h3 id="archnet-title">Policy network</h3>
+              <p class="an-facts"><span><b>2.33M</b> parameters</span><span><b>2.76&nbsp;ms</b> per step</span></p>
+            </div>
+            <div class="an-grid">
+              <p class="an-ch c-in">Input</p>
+              <p class="an-ch c-pl">Polyline encoder</p>
+              <p class="an-ch c-set">Set encoder</p>
+              <p class="an-ch c-cat">Concat</p>
+
+              <div class="an-in" data-k="ego">
+                <svg class="an-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="5"/><rect class="an-cut" x="11.5" y="8.5" width="9" height="5.5" rx="1.6"/><rect class="an-cut" x="11.5" y="22" width="9" height="3" rx="1.2"/></svg>
+                <span>Ego state<code>1 &times; 10</code></span>
+              </div>
+              <div class="an-blk an-set" data-k="ego"><b>MLP</b></div>
+              <span class="an-dim" data-k="ego">256</span>
+
+              <div class="an-in" data-k="lanes">
+                <svg class="an-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="an-ln" d="M5 30 C8 20 5 12 9 2"/><path class="an-ln" d="M16 30 C19 20 16 12 20 2" stroke-dasharray="3.5 3"/><path class="an-ln" d="M27 30 C30 20 27 12 31 2"/></svg>
+                <span>Map lanes<code>30 &times; 20 &times; 12</code></span>
+              </div>
+              <div class="an-blk an-pl" data-k="lanes"><b>Point MLP</b></div>
+              <div class="an-blk an-set" data-k="lanes"><b>Set MLP</b></div>
+              <span class="an-dim" data-k="lanes">256</span>
+
+              <div class="an-in" data-k="route">
+                <svg class="an-ico" viewBox="0 0 32 32" aria-hidden="true"><path class="an-ln" d="M8 29 V19 C8 13 12 10 18 10 H22" stroke-width="3.2"/><path d="M20 4 L28 10 L20 16 Z"/><circle cx="8" cy="28" r="3"/></svg>
+                <span>Route<code>25 &times; 20 &times; 12</code></span>
+              </div>
+              <div class="an-blk an-pl" data-k="route"><b>Point MLP</b></div>
+              <div class="an-blk an-set" data-k="route"><b>Set MLP</b></div>
+              <span class="an-dim" data-k="route">256</span>
+
+              <div class="an-in" data-k="agents">
+                <svg class="an-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="11" height="19" rx="3.8"/><rect class="an-cut" x="5" y="10" width="7" height="4" rx="1.3"/><rect x="18" y="10" width="11" height="19" rx="3.8"/><rect class="an-cut" x="20" y="14" width="7" height="4" rx="1.3"/></svg>
+                <span>Neighbors<code>22 &times; 12</code></span>
+              </div>
+              <div class="an-blk an-set" data-k="agents"><b>Set MLP</b></div>
+              <span class="an-dim" data-k="agents">256</span>
+
+              <div class="an-in" data-k="static">
+                <svg class="an-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L23.5 25 H8.5 Z"/><path class="an-cut" d="M12.6 14 H19.4 L20.5 17.4 H11.5 Z"/><rect x="5" y="25" width="22" height="4" rx="1.4"/></svg>
+                <span>Static objects<code>5 &times; 10</code></span>
+              </div>
+              <div class="an-blk an-set" data-k="static"><b>Set MLP</b></div>
+              <span class="an-dim" data-k="static">128</span>
+
+              <div class="an-cat" aria-hidden="true"><i data-k="ego"></i><i data-k="lanes"></i><i data-k="route"></i><i data-k="agents"></i><i data-k="static"></i></div>
+              <div class="an-blk an-joint" data-k="joint"><b>Joint MLP</b><small>1152 &rarr; 1024</small></div>
+              <div class="an-blk an-head" data-k="head">
+                <b>Policy head</b><small>Gaussian over steering &amp; acceleration</small>
+                <div class="an-dists"></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>DriveMLP policy network.</strong> Each input type is pooled into a fixed-size vector by its own small set encoder; a joint MLP then maps the concatenated vectors to steering and acceleration.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="container">
+        <p class="eyebrow">Results</p>
+        <h2>Same architecture, same data, different training strategy</h2>
+
+        <div class="chart-card reveal" id="chart-card">
+          <div class="chart-head">
+            <h3>Controlled training-strategy comparison on nuPlan</h3>
+            <div class="tabs" role="tablist" aria-label="nuPlan test split" hidden>
+              <button type="button" role="tab" id="split-val14" aria-controls="barchart" aria-selected="true">Val14</button>
+              <button type="button" role="tab" id="split-hard" aria-controls="barchart" aria-selected="false" tabindex="-1">Test14-Hard</button>
+              <button type="button" role="tab" id="split-test14" aria-controls="barchart" aria-selected="false" tabindex="-1">Test14</button>
+            </div>
+          </div>
+          <div class="barchart" id="barchart" data-source="training-table" role="tabpanel" aria-labelledby="split-val14" tabindex="0" hidden></div>
+          <div class="legend" hidden>
+            <span><i class="sw nr"></i>Non-reactive (NR)</span>
+            <span><i class="sw r"></i>Reactive (R)</span>
+            <span class="muted">Overall nuPlan score, higher is better</span>
+          </div>
+          <details class="data-details" open>
+            <summary>Show the full table</summary>
+            <div class="table-wrap">
+              <table id="training-table">
+                <thead>
+                  <tr><th rowspan="2">Method</th><th colspan="2">Val14</th><th colspan="2">Test14-Hard</th><th colspan="2">Test14</th></tr>
+                  <tr><th>NR</th><th>R</th><th>NR</th><th>R</th><th>NR</th><th>R</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BC</td><td>53.64</td><td>32.36</td><td>17.06</td><td>19.50</td><td>30.36</td><td>33.01</td></tr>
+                  <tr><td>AIRL</td><td>51.74</td><td>58.74</td><td>43.00</td><td>52.09</td><td>48.88</td><td>61.15</td></tr>
+                  <tr><td>BC-RL</td><td>77.19</td><td>78.05</td><td>66.05</td><td>65.35</td><td>77.17</td><td>77.23</td></tr>
+                  <tr class="ours" data-short="EGRL"><td>EGRL (DriveMLP)</td><td><strong>90.38</strong></td><td><strong>86.51</strong></td><td><strong>76.68</strong></td><td><strong>74.50</strong></td><td><strong>86.38</strong></td><td><strong>87.06</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="small">All training methods use the same DriveMLP policy architecture; PPO is the RL optimizer on nuPlan. On Highway-Env, EGRL clearly outperforms BC and is on par with AIRL and BC-RL, while AIRL needs about three times more training steps to converge.</p>
+        </div>
+
+        <h3 class="subhead">Comparison with state-of-the-art imitation planners</h3>
+        <div class="db-host reveal">
+          <div class="db-chart" id="sota-chart" data-db="sota" data-source="sota-table"></div>
+          <details class="data-details" open>
+            <summary>Show the table</summary>
+            <div class="table-wrap">
+              <table class="results" id="sota-table">
+                <caption class="sr-only">Overall scores on the nuPlan benchmark. NR is non-reactive, R is reactive.</caption>
+                <thead>
+                  <tr><th rowspan="2">Method</th><th colspan="2">Val14</th><th colspan="2">Test14-Hard</th><th colspan="2">Test14</th></tr>
+                  <tr><th>NR</th><th>R</th><th>NR</th><th>R</th><th>NR</th><th>R</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>PlanTF</td><td>84.27</td><td>76.95</td><td>69.70</td><td>61.61</td><td>85.62</td><td>79.58</td></tr>
+                  <tr><td>PLUTO w/o refine</td><td>88.89</td><td>78.11</td><td>70.03</td><td>59.74</td><td><strong>89.90</strong></td><td>78.62</td></tr>
+                  <tr><td>Diffusion Planner</td><td>89.87</td><td>82.80</td><td>75.99</td><td>69.22</td><td>89.19</td><td>82.93</td></tr>
+                  <tr><td>Flow Planner</td><td><strong>90.43</strong></td><td>83.31</td><td>76.47</td><td>70.42</td><td>89.88</td><td>82.93</td></tr>
+                  <tr class="ours"><td>DriveMLP</td><td>90.38</td><td><strong>86.51</strong></td><td><strong>76.68</strong></td><td><strong>74.50</strong></td><td>86.38</td><td><strong>87.06</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <p class="small">NR = non-reactive, R = reactive simulation. DriveMLP shows a significantly smaller gap between non-reactive and reactive settings than the open-loop imitation planners.<span class="js-only"> Each line runs from the non-reactive score (hollow dot) to the reactive score (filled dot); the number on the right is the change. In the table, bold marks the best value per column.</span></p>
+
+        <div class="two-col">
+          <div class="reveal">
+            <h3 class="subhead">EGRL transfers to other backbones</h3>
+            <div class="db-host">
+              <div class="db-chart" data-db="backbone" data-source="backbone-table"></div>
+              <details class="data-details" open>
+                <summary>Show the table</summary>
+                <div class="table-wrap">
+                  <table id="backbone-table">
+                    <caption class="sr-only">Val14-Reactive score of each encoder with its original training and with EGRL, the relative change and the parameter count.</caption>
+                    <thead><tr><th>Encoder</th><th>Original (Val14-R)</th><th>+EGRL</th><th>&Delta;%</th><th>Params</th></tr></thead>
+                    <tbody>
+                      <tr><td>PlanTF</td><td>76.95</td><td>78.26</td><td>+1.70</td><td>2.0M</td></tr>
+                      <tr><td>PLUTO w/o ref.</td><td>78.11</td><td>83.41</td><td>+6.78</td><td>2.4M</td></tr>
+                      <tr><td>Diff. Planner*</td><td>82.80</td><td>86.05</td><td>+3.92</td><td>2.3M</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+            <p class="small">*Encoder adapted from Diffusion Planner; Flow Planner uses a similar encoder structure. Encoders are adapted to single-step control actions and ego-state inputs for closed-loop RL training.</p>
+          </div>
+          <div class="reveal">
+            <h3 class="subhead">Inference speed and size</h3>
+            <div class="db-host">
+              <div class="db-chart" data-db="speed" data-source="speed-table"></div>
+              <details class="data-details" open>
+                <summary>Show the table</summary>
+                <div class="table-wrap">
+                  <table id="speed-table">
+                    <caption class="sr-only">Inference time on an NVIDIA P6000, parameter count and Val14-Reactive score.</caption>
+                    <thead><tr><th>Method</th><th>Time (ms)</th><th>Params (M)</th><th>Val14-R</th></tr></thead>
+                    <tbody>
+                      <tr data-label-above><td>PlanTF</td><td>8.30</td><td><strong>2.02</strong></td><td>76.95</td></tr>
+                      <tr data-short="PLUTO"><td>PLUTO w/o refine</td><td>17.33</td><td>4.06</td><td>78.11</td></tr>
+                      <tr><td>Diffusion Planner</td><td>72.34</td><td>6.04</td><td>82.80</td></tr>
+                      <tr data-label-above><td>Flow Planner</td><td>42.31</td><td>14.27</td><td>83.31</td></tr>
+                      <tr class="ours"><td>DriveMLP</td><td><strong>2.76</strong></td><td>2.33</td><td><strong>86.51</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+            <p class="small">Latency measured on an NVIDIA P6000. Training takes about 112 NVIDIA L4 GPU-hours (about 4.7&times; BC). Diffusion Planner needs about 240 A100 GPU-hours in our reproduction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="section alt">
+      <div class="container">
+        <p class="eyebrow">Analysis</p>
+        <h2>Robustness and data efficiency</h2>
+
+        <h3 class="subhead">Mitigating distribution shift</h3>
+        <p class="lead small-lead">
+          We inject Gaussian noise into the actions passed to the vehicle dynamics model, a simple but practically relevant
+          failure mode where small execution errors accumulate into trajectory drift. DriveMLP degrades much less than Diffusion Planner,
+          even though Diffusion Planner already uses data augmentation for robustness.
+        </p>
+        <figure class="figure video-figure wide reveal noise-viewer">
+          <div class="scenes" id="noise-scenes" data-src="assets/rollouts/noise/" data-mode="noise">
+            <div class="scenes-fallback">
+              <video data-loop controls muted loop playsinline preload="none" poster="assets/video/noise_robustness_poster.jpg"
+                     aria-label="Three stacked bird's-eye-view replays of the same scenario under action noise: the expert, DriveMLP and Diffusion Planner">
+                <source src="assets/video/noise_robustness.mp4" type="video/mp4">
+              </video>
+              <div class="vlegend">
+                <span><i style="background:#222"></i>Expert</span>
+                <span><i style="background:#3a8fbd"></i>DriveMLP</span>
+                <span><i style="background:#f29a3d"></i>Diffusion Planner</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            DriveMLP stays close to the expert trajectory while Diffusion Planner drifts across lanes.
+            <span class="scene-only">Both planners receive the same noise sequence in this non-reactive simulation,
+            using the largest steering bias (last group in the chart below).</span>
+          </figcaption>
+        </figure>
+        <figure class="figure reveal noise-chart-fig">
+          <div class="gb-chart" id="noise-chart" data-chart="noise" data-source="noise-table">
+            <img src="assets/figures/noise_plot_wl.png" width="1800" height="851" loading="lazy"
+                 alt="Bar chart of nuPlan Val14 non-reactive and reactive scores for DriveMLP and Diffusion Planner under different levels of Gaussian noise on acceleration and steering. DriveMLP scores drop much less than Diffusion Planner.">
+          </div>
+          <figcaption>nuPlan Val14 score under Gaussian noise on acceleration (&sigma;<sub>acc</sub>) and steering (&mu;<sub>steer</sub>, &sigma;<sub>steer</sub>). Solid bars: non-reactive. Striped bars: reactive. Light blue: DriveMLP. Dark blue: Diffusion Planner.<span class="js-only"> Hover or tap a group for exact scores; click a legend entry to hide a series.</span></figcaption>
+          <details class="data-details">
+            <summary>Show the data</summary>
+            <div class="table-wrap">
+              <table id="noise-table">
+                <caption class="sr-only">nuPlan Val14 score under Gaussian action noise</caption>
+                <thead>
+                  <tr><th rowspan="2">&sigma;<sub>acc</sub> / &mu;<sub>steer</sub> / &sigma;<sub>steer</sub></th><th colspan="2">DriveMLP</th><th colspan="2">Diffusion Planner</th></tr>
+                  <tr><th>NR</th><th>R</th><th>NR</th><th>R</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0 / 0 / 0</td><td>90.38</td><td>86.51</td><td>89.87</td><td>82.80</td></tr>
+                  <tr><td>0.5 / 0 / 0.1</td><td>88.31</td><td>84.94</td><td>86.71</td><td>80.91</td></tr>
+                  <tr><td>1.0 / 0 / 0.2</td><td>87.61</td><td>84.33</td><td>70.04</td><td>73.12</td></tr>
+                  <tr><td>1.5 / 0 / 0.3</td><td>86.03</td><td>82.95</td><td>56.23</td><td>62.40</td></tr>
+                  <tr><td>0.5 / 0.05 / 0.1</td><td>88.37</td><td>84.83</td><td>65.62</td><td>67.57</td></tr>
+                  <tr><td>0.5 / 0.1 / 0.1</td><td>88.11</td><td>84.12</td><td>39.91</td><td>42.59</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+
+        <h3 class="subhead">Data efficiency</h3>
+        <div class="split">
+          <div class="prose">
+            <p>
+              A key hypothesis of the approach is that RL exploration can compensate for limited expert demonstrations.
+              With only 1K training samples, DriveMLP stays above 60 on Val14-Reactive, while the open-loop Diffusion Planner
+              falls below 30. This matters for long-tail and rare scenarios where expert data is scarce.
+            </p>
+          </div>
+          <figure class="figure reveal">
+            <div class="gb-chart" id="dataeff-chart" data-chart="dataeff" data-source="dataeff-table">
+              <img src="assets/figures/dataeff_plot_wl.png" width="1500" height="630" loading="lazy"
+                   alt="Bar chart of nuPlan Val14 scores for DriveMLP and Diffusion Planner trained on the full dataset versus 1K training samples. With 1K samples DriveMLP keeps a score above 60 while Diffusion Planner drops sharply.">
+            </div>
+            <figcaption>nuPlan Val14 score versus training-set size. Solid bars: non-reactive. Striped bars: reactive.</figcaption>
+            <details class="data-details">
+              <summary>Show the data</summary>
+              <div class="table-wrap">
+                <table id="dataeff-table">
+                  <caption class="sr-only">nuPlan Val14 score versus number of training samples</caption>
+                  <thead>
+                    <tr><th rowspan="2">Training samples</th><th colspan="2">DriveMLP</th><th colspan="2">Diffusion Planner</th></tr>
+                    <tr><th>NR</th><th>R</th><th>NR</th><th>R</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Full</td><td>90.38</td><td>86.51</td><td>89.87</td><td>82.80</td></tr>
+                    <tr><td>100K</td><td>87.02</td><td>84.61</td><td>83.11</td><td>78.52</td></tr>
+                    <tr><td>10K</td><td>81.60</td><td>77.90</td><td>49.19</td><td>57.06</td></tr>
+                    <tr><td>1K</td><td>65.66</td><td>64.48</td><td>14.79</td><td>21.78</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+        </div>
+
+        <h3 class="subhead">Failure cases and limitations</h3>
+        <figure class="figure wide reveal">
+          <div class="scenes" id="failures" data-src="assets/rollouts/failures/" data-mode="failures">
+            <img class="scenes-fallback" src="assets/figures/failure3.png" width="1800" height="494" loading="lazy"
+                 alt="Four nuBoard panels of DriveMLP failures: overshooting a turn into the opposite lane, failing to progress at an intersection, a side collision, and late braking for an obstacle.">
+          </div>
+          <figcaption>
+            Representative DriveMLP failures from Val14-Reactive: (a) overshooting a turn, (b) failing to progress in a short gap
+            at an intersection, (c) a side collision, (d) late braking for an obstacle.<span class="scene-only"> The red ring marks
+            the moment of failure, and playback slows down around it.</span>
+          </figcaption>
+        </figure>
+        <ul class="limits">
+          <li>Like all demonstration-guided methods, the reward anchors learning to the quality of the expert demonstrations.</li>
+          <li>EGRL needs a non-reactive log-replay simulator with a dynamic ego vehicle model.</li>
+          <li>Sim2Real transfer for object-level planners remains an open challenge; low latency and robustness make DriveMLP a natural candidate for such pipelines.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="video" class="section">
+      <div class="container">
+        <p class="eyebrow">Video</p>
+        <h2>Supplementary video</h2>
+        <figure class="figure video-main reveal">
+          <video controls preload="none" playsinline poster="assets/video/supplementary_poster.jpg"
+                 aria-label="Narrated supplementary video summarizing DriveMLP">
+            <source src="assets/video/drivemlp_supplementary.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/drivemlp_supplementary.en.vtt" srclang="en" label="English">
+            Your browser does not support embedded video. <a href="assets/video/drivemlp_supplementary.mp4">Download the video</a>.
+          </video>
+          <figcaption>A three-minute narrated summary of the method, results, robustness experiments and closed-loop rollouts.</figcaption>
+        </figure>
+        <details class="data-details">
+          <summary>Read the video transcript</summary>
+          <p>Open-loop imitation learning can learn effectively from large human driving datasets. However, when these models are deployed closed-loop, small errors can quickly accumulate. The model drifts into states it has never seen before, and spurious correlations in the training logs can lead to failures.</p>
+          <p>Existing closed-loop imitation learning approaches attempt to address these issues. But methods such as adversarial IRL are often difficult to scale and train reliably. Many also rely on multi-stage training pipelines, rule-based post-processing, or complex architectures.</p>
+          <p>In this work, we introduce DriveMLP, a closed-loop imitation learning framework that trains a lightweight MLP using reinforcement learning in a non-reactive log-replay simulator. Our key finding is that this lightweight MLP policy is sufficient to outperform state-of-the-art generative planners on the nuPlan Reactive benchmark while delivering inference that is more than 15 times faster.</p>
+          <p>We use RL purely as a closed-loop optimization tool. The ego vehicle is controlled by the learning policy, while other agents replay their recorded trajectories, so the expert path remains a consistent reference. The reward is the exponential of the negative distance between the ego and the expert, measuring both position and velocity deviations. Our formulation provides a dense and normalized training signal, improving over previous work.</p>
+          <p>First, the training strategy comparison. We train the exact same MLP with different strategies, such as behavioral cloning, adversarial IRL, the hybrid approach BC-RL, and our method. DriveMLP outperforms the other methods on all splits purely from the training strategy. Moreover, this compact MLP even outperforms state-of-the-art demonstration-based planners that use much more complex architectures. DriveMLP scores 86.5 on Val14 Reactive, a 3.2-point improvement over Flow Planner.</p>
+          <p>When we inject action noise to simulate execution errors, DriveMLP maintains coherent trajectories while Diffusion Planner veers off. Closed-loop training naturally exposes the policy to its own deviations, so it learns to recover. Our method maintains strong performance even with just a limited percent of the training demonstrations, because RL exploration compensates for limited expert data. This is especially valuable for rare, long-tail driving scenarios.</p>
+          <p>DriveMLP shows that training strategy matters at least as much as model complexity. A simple MLP trained closed-loop with trajectory-based rewards outperforms complex generative planners, with over 15 times faster inference, better robustness, and superior data efficiency. Thank you.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="code" class="section alt">
+      <div class="container">
+        <p class="eyebrow">Code</p>
+        <h2>Train it, evaluate it, or start from our checkpoint</h2>
+        <div class="cards three">
+          <article class="card">
+            <h3>Train</h3>
+            <p>Ray RLlib PPO on 269,073 preprocessed nuPlan scenarios from CaRL. The paper setup uses 4&times; L4 GPUs for about 30 hours.</p>
+          </article>
+          <article class="card">
+            <h3>Evaluate</h3>
+            <p>A nuPlan planner plugin with a launch script for Val14, Test14-Hard and Test14-Random, in both reactive and non-reactive settings.</p>
+          </article>
+          <article class="card">
+            <h3>Checkpoint</h3>
+            <p>The pre-trained DriveMLP checkpoint is included in the repository.</p>
+          </article>
+        </div>
+        <p class="small">For evaluation, start in the DriveMLP repository root with the original <a href="https://www.nuscenes.org/nuplan">nuPlan dataset and maps</a>, not the CaRL training cache. Replace the data path below with your local directory.</p>
+<pre class="code" tabindex="0"><code>conda create -n drivemlp python=3.9 &amp;&amp; conda activate drivemlp
+git clone https://github.com/motional/nuplan-devkit.git
+pip install -e ".[eval]" -e ./nuplan-devkit
+
+export NUPLAN_DEVKIT_ROOT="$PWD/nuplan-devkit"
+export NUPLAN_DATA_ROOT="/path/to/nuplan"  # contains nuplan-v1.1/
+export NUPLAN_MAPS_ROOT="$NUPLAN_DATA_ROOT/nuplan-v1.1/maps"
+export NUPLAN_EXP_ROOT="$PWD/eval_output"
+
+# Val14 reactive
+bash ./scripts/eval.sh ./checkpoints/DriveMLP val14 closed_loop_reactive_agents</code></pre>
+        <p class="center"><a class="btn primary" href="https://github.com/alessandro-canevaro/DriveMLP">View on GitHub</a></p>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section">
+      <div class="container">
+        <p class="eyebrow">Citation</p>
+        <h2>BibTeX</h2>
+        <div class="bib">
+          <button class="copy" id="copy-bib" type="button" aria-label="Copy BibTeX to clipboard" hidden>Copy</button>
+<pre id="bibtex-code"><code>@inproceedings{canevaro2026drivemlp,
+  title={Drive{MLP}: When Training Strategy Outperforms Model Complexity in Autonomous Driving},
+  author={Alessandro Canevaro and Julian Schmidt and Hang Yu and Ye Jin and Sajad Marvi and Georg Martius and Julian Jordan},
+  booktitle={10th Annual Conference on Robot Learning},
+  year={2026},
+  url={https://openreview.net/forum?id=9ccdcInkM9}
+}</code></pre>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <h3 class="subhead">Acknowledgments</h3>
+        <p class="small">
+          This work is a result of the joint research project STADT:up (19A22006O). The project is supported by the German Federal Ministry
+          for Economic Affairs and Energy (BMWE), based on a decision of the German Bundestag. The authors are solely responsible for the content of this publication.
+        </p>
+        <div class="funders">
+          <img src="assets/logos/stadtup.png" alt="STADT:up" width="524" height="300" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <a href="https://arxiv.org/abs/2610.29676">arXiv:2610.29676</a> &middot;
+        <a href="https://github.com/alessandro-canevaro/DriveMLP">Code</a> &middot;
+        <a href="https://github.com/alessandro-canevaro/DriveMLP/blob/main/LICENSE">Civil-M License</a>
+      </p>
+      <p class="muted">Results and the video are from the paper and its supplementary material. Interactive scenes are rendered from our closed-loop simulations on the <a href="https://www.nuscenes.org/nuplan">nuPlan</a> dataset (&copy; Motional, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).</p>
+    </div>
+  </footer>
+</body>
+</html>

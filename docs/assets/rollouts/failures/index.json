@@ -1,0 +1,50 @@
+[
+ {
+  "id": "val14r_cac80a08",
+  "label": "(a) Overshooting a turn",
+  "title": "Overshooting a right turn into the oncoming lane",
+  "city": "Boston",
+  "score": 0.4732,
+  "duration_s": 14.8,
+  "ego_path_m": 37.51,
+  "n_agents": 24,
+  "file": "val14r_cac80a08.json",
+  "note": "Takes the right turn too wide and ends up in the oncoming lane."
+ },
+ {
+  "id": "val14r_99ac1ec8",
+  "label": "(b) No progress",
+  "title": "Stuck in a short gap at an intersection",
+  "city": "Singapore",
+  "score": 0.0,
+  "duration_s": 14.8,
+  "ego_path_m": 9.13,
+  "n_agents": 43,
+  "file": "val14r_99ac1ec8.json",
+  "note": "Stops in a short gap between crossing vehicles and never resumes, while the expert completes the turn."
+ },
+ {
+  "id": "val14r_b771a8b7",
+  "label": "(c) Side collision",
+  "title": "Side collision while starting a left turn",
+  "city": "Pittsburgh",
+  "score": 0.0,
+  "duration_s": 14.8,
+  "ego_path_m": 57.05,
+  "n_agents": 26,
+  "file": "val14r_b771a8b7.json",
+  "note": "Turns in too early and its flank hits a vehicle stopped in the adjacent queue."
+ },
+ {
+  "id": "val14r_15320d97",
+  "label": "(d) Late braking",
+  "title": "Late braking for a static obstacle",
+  "city": "Las Vegas",
+  "score": 0.0,
+  "duration_s": 14.8,
+  "ego_path_m": 14.75,
+  "n_agents": 38,
+  "file": "val14r_15320d97.json",
+  "note": "Drifts right of the expert path and brakes too late for a static obstacle."
+ }
+]

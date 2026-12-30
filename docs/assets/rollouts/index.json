@@ -1,0 +1,68 @@
+[
+ {
+  "id": "val14r_d5fb322e",
+  "label": "Left turn",
+  "title": "Left turn at a signalised intersection",
+  "city": "Las Vegas",
+  "score": 1.0,
+  "duration_s": 14.9,
+  "ego_path_m": 99.56,
+  "n_agents": 32,
+  "file": "val14r_d5fb322e.json"
+ },
+ {
+  "id": "val14r_798e9ada",
+  "label": "Left turn",
+  "title": "Left turn in left-hand traffic",
+  "city": "Singapore",
+  "score": 1.0,
+  "duration_s": 14.8,
+  "ego_path_m": 83.16,
+  "n_agents": 13,
+  "file": "val14r_798e9ada.json"
+ },
+ {
+  "id": "val14r_f56e7885",
+  "label": "Right turn",
+  "title": "Right turn",
+  "city": "Boston",
+  "score": 1.0,
+  "duration_s": 14.8,
+  "ego_path_m": 64.3,
+  "n_agents": 47,
+  "file": "val14r_f56e7885.json"
+ },
+ {
+  "id": "val14r_b1034855",
+  "label": "Intersection",
+  "title": "Straight through a signalised intersection",
+  "city": "Las Vegas",
+  "score": 1.0,
+  "duration_s": 14.8,
+  "ego_path_m": 131.8,
+  "n_agents": 257,
+  "file": "val14r_b1034855.json"
+ },
+ {
+  "id": "val14r_b20f8849",
+  "label": "Pedestrians",
+  "title": "Intersection with crossing pedestrians",
+  "city": "Las Vegas",
+  "score": 1.0,
+  "duration_s": 14.8,
+  "ego_path_m": 127.86,
+  "n_agents": 276,
+  "file": "val14r_b20f8849.json"
+ },
+ {
+  "id": "val14r_c8a6f99a",
+  "label": "Pickup zone",
+  "title": "Pickup / drop-off area",
+  "city": "Las Vegas",
+  "score": 1.0,
+  "duration_s": 14.8,
+  "ego_path_m": 126.22,
+  "n_agents": 126,
+  "file": "val14r_c8a6f99a.json"
+ }
+]

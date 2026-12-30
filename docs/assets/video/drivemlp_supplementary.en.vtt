@@ -1,0 +1,217 @@
+WEBVTT
+
+00:03.933 --> 00:06.233
+Open-loop imitation learning can learn
+
+00:06.233 --> 00:08.267
+effectively from large human driving
+
+00:08.267 --> 00:11.067
+datasets. However, when these models are
+
+00:11.067 --> 00:13.933
+deployed closed-loop, small errors
+
+00:13.933 --> 00:16.567
+can quickly accumulate. The model drifts
+
+00:16.667 --> 00:19.200
+into states it has never seen before, and
+
+00:19.233 --> 00:20.967
+spurious correlations in the training
+
+00:20.967 --> 00:23.867
+logs can lead to failures. Existing
+
+00:23.867 --> 00:26.100
+closed-loop imitation learning approaches
+
+00:26.267 --> 00:28.800
+attempt to address these issues. But
+
+00:28.833 --> 00:31.700
+methods such as adversarial IRL are often
+
+00:31.700 --> 00:34.667
+difficult to scale and train reliably.
+
+00:34.967 --> 00:37.767
+Many also rely on multi-stage training
+
+00:37.767 --> 00:40.733
+pipelines, rule-based post-processing, or
+
+00:40.733 --> 00:43.467
+complex architectures. In this work,
+
+00:43.533 --> 00:46.000
+we introduce DriveMLP, a
+
+00:46.033 --> 00:48.000
+closed-loop imitation learning framework
+
+00:48.033 --> 00:50.567
+that trains a lightweight MLP using
+
+00:50.567 --> 00:52.667
+reinforcement learning in a non-reactive
+
+00:52.667 --> 00:55.133
+log-replay simulator. Our key finding is
+
+00:55.133 --> 00:57.267
+that this lightweight MLP policy is
+
+00:57.267 --> 00:59.367
+sufficient to outperform state-of-the-art
+
+00:59.367 --> 01:01.200
+generative planners on the nuPlan
+
+01:01.233 --> 01:03.300
+Reactive benchmark while delivering
+
+01:03.300 --> 01:05.200
+inference that is more than 15 times
+
+01:05.233 --> 01:08.200
+faster. We use RL purely
+
+01:08.200 --> 01:10.400
+as a closed-loop optimization tool. The
+
+01:10.400 --> 01:12.433
+ego vehicle is controlled by the learning
+
+01:12.433 --> 01:15.300
+policy, while other agents replay their
+
+01:15.300 --> 01:17.867
+recorded trajectories, so the expert path
+
+01:17.867 --> 01:20.100
+remains a consistent reference. The
+
+01:20.100 --> 01:22.200
+reward is the exponential of the negative
+
+01:22.200 --> 01:24.267
+distance between the ego and the expert,
+
+01:24.667 --> 01:26.800
+measuring both position and velocity
+
+01:26.800 --> 01:29.000
+deviations. Our formulation provides a
+
+01:29.000 --> 01:32.267
+dense and normalized training signal,
+
+01:32.600 --> 01:34.267
+improving over previous work.
+
+01:35.067 --> 01:37.300
+First, the training strategy comparison.
+
+01:37.700 --> 01:39.933
+We train the exact same MLP with
+
+01:39.933 --> 01:41.700
+different strategies, such as behavioral
+
+01:41.700 --> 01:44.400
+cloning, adversarial IRL, the hybrid
+
+01:44.400 --> 01:47.133
+approach BC-RL, and our method.
+
+01:47.400 --> 01:49.933
+DriveMLP outperforms the other methods on
+
+01:50.033 --> 01:52.300
+all splits purely from the training
+
+01:52.300 --> 01:54.867
+strategy. Moreover, this
+
+01:54.867 --> 01:57.267
+compact MLP even outperforms
+
+01:57.267 --> 01:58.900
+state-of-the-art demonstration-based
+
+01:58.900 --> 02:00.733
+planners that use much more complex
+
+02:00.733 --> 02:03.133
+architectures. DriveMLP scores
+
+02:03.233 --> 02:05.933
+86.5 on Val14 Reactive,
+
+02:06.500 --> 02:08.600
+a 3.2-point improvement over Flow
+
+02:08.600 --> 02:11.500
+Planner. When we inject action noise to
+
+02:11.500 --> 02:14.400
+simulate execution errors, DriveMLP
+
+02:14.433 --> 02:16.167
+maintains coherent trajectories while
+
+02:16.167 --> 02:18.667
+Diffusion Planner veers off. Closed-loop
+
+02:18.667 --> 02:20.967
+training naturally exposes the policy to
+
+02:20.967 --> 02:23.000
+its own deviations, so it learns to
+
+02:23.033 --> 02:25.767
+recover. Our method maintains strong
+
+02:25.767 --> 02:28.000
+performance even with just a limited
+
+02:28.033 --> 02:29.867
+percent of the training demonstrations,
+
+02:30.033 --> 02:32.267
+because RL exploration compensates for
+
+02:32.267 --> 02:34.800
+limited expert data. This is especially
+
+02:34.833 --> 02:37.467
+valuable for rare, long-tail driving
+
+02:37.467 --> 02:40.400
+scenarios. DriveMLP shows
+
+02:40.400 --> 02:42.867
+that training strategy matters at least
+
+02:42.933 --> 02:45.600
+as much as model complexity. A simple
+
+02:45.600 --> 02:47.200
+MLP trained closed-loop with
+
+02:47.200 --> 02:49.200
+trajectory-based rewards outperforms
+
+02:49.200 --> 02:51.900
+complex generative planners, with over 15
+
+02:51.900 --> 02:53.333
+times faster inference, better
+
+02:53.333 --> 02:56.300
+robustness, and superior data efficiency.
+
+02:56.867 --> 02:58.400
+Thank you.
