@@ -1,68 +1,68 @@
 [
  {
-  "id": "val14r_d5fb322e",
-  "label": "Left turn",
-  "title": "Left turn at a signalised intersection",
+  "id": "val14r_d02abcb2",
+  "label": "Crowded crosswalk",
+  "title": "Creeping through a right turn as a crowd crosses",
+  "city": "Las Vegas",
+  "score": 0.989,
+  "duration_s": 14.8,
+  "ego_path_m": 39.52,
+  "n_agents": 128,
+  "file": "val14r_d02abcb2.json"
+ },
+ {
+  "id": "val14r_fc95574e",
+  "label": "Dense traffic",
+  "title": "Pulling away with dense traffic on a green light",
   "city": "Las Vegas",
   "score": 1.0,
-  "duration_s": 14.9,
-  "ego_path_m": 99.56,
-  "n_agents": 32,
-  "file": "val14r_d5fb322e.json"
- },
- {
-  "id": "val14r_798e9ada",
-  "label": "Left turn",
-  "title": "Left turn in left-hand traffic",
-  "city": "Singapore",
-  "score": 1.0,
   "duration_s": 14.8,
-  "ego_path_m": 83.16,
-  "n_agents": 13,
-  "file": "val14r_798e9ada.json"
+  "ego_path_m": 73.33,
+  "n_agents": 55,
+  "file": "val14r_fc95574e.json"
  },
  {
-  "id": "val14r_f56e7885",
-  "label": "Right turn",
-  "title": "Right turn",
+  "id": "val14r_e2143849",
+  "label": "Left turn",
+  "title": "Waiting for green, then turning left",
+  "city": "Pittsburgh",
+  "score": 0.9912,
+  "duration_s": 14.8,
+  "ego_path_m": 79.31,
+  "n_agents": 26,
+  "file": "val14r_e2143849.json"
+ },
+ {
+  "id": "val14r_d1a170aa",
+  "label": "Pedestrian",
+  "title": "Stopping for a crossing pedestrian, then moving on",
+  "city": "Pittsburgh",
+  "score": 0.9556,
+  "duration_s": 14.8,
+  "ego_path_m": 43.05,
+  "n_agents": 17,
+  "file": "val14r_d1a170aa.json"
+ },
+ {
+  "id": "val14r_157675df",
+  "label": "Waiting for green",
+  "title": "Waiting at a red light while a pedestrian crosses",
   "city": "Boston",
   "score": 1.0,
   "duration_s": 14.8,
-  "ego_path_m": 64.3,
-  "n_agents": 47,
-  "file": "val14r_f56e7885.json"
+  "ego_path_m": 26.67,
+  "n_agents": 27,
+  "file": "val14r_157675df.json"
  },
  {
-  "id": "val14r_b1034855",
-  "label": "Intersection",
-  "title": "Straight through a signalised intersection",
-  "city": "Las Vegas",
-  "score": 1.0,
+  "id": "val14r_b7e5b7dc",
+  "label": "Red light",
+  "title": "Braking smoothly to a stop at a red light",
+  "city": "Singapore",
+  "score": 0.991,
   "duration_s": 14.8,
-  "ego_path_m": 131.8,
-  "n_agents": 257,
-  "file": "val14r_b1034855.json"
- },
- {
-  "id": "val14r_b20f8849",
-  "label": "Pedestrians",
-  "title": "Intersection with crossing pedestrians",
-  "city": "Las Vegas",
-  "score": 1.0,
-  "duration_s": 14.8,
-  "ego_path_m": 127.86,
-  "n_agents": 276,
-  "file": "val14r_b20f8849.json"
- },
- {
-  "id": "val14r_c8a6f99a",
-  "label": "Pickup zone",
-  "title": "Pickup / drop-off area",
-  "city": "Las Vegas",
-  "score": 1.0,
-  "duration_s": 14.8,
-  "ego_path_m": 126.22,
-  "n_agents": 126,
-  "file": "val14r_c8a6f99a.json"
+  "ego_path_m": 44.77,
+  "n_agents": 7,
+  "file": "val14r_b7e5b7dc.json"
  }
 ]

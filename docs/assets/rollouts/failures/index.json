@@ -12,16 +12,16 @@
   "note": "Takes the right turn too wide and ends up in the oncoming lane."
  },
  {
-  "id": "val14r_99ac1ec8",
-  "label": "(b) No progress",
-  "title": "Stuck in a short gap at an intersection",
-  "city": "Singapore",
+  "id": "val14r_3b21090d",
+  "label": "(b) No overtake",
+  "title": "Waiting instead of overtaking",
+  "city": "Las Vegas",
   "score": 0.0,
   "duration_s": 14.8,
-  "ego_path_m": 9.13,
-  "n_agents": 43,
-  "file": "val14r_99ac1ec8.json",
-  "note": "Stops in a short gap between crossing vehicles and never resumes, while the expert completes the turn."
+  "ego_path_m": 3.61,
+  "n_agents": 20,
+  "file": "val14r_3b21090d.json",
+  "note": "Stops behind a nearly stopped car and pedestrians in its lane and waits there instead of overtaking, while the expert swings left around them and continues."
  },
  {
   "id": "val14r_b771a8b7",
